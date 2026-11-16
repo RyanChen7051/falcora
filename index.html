@@ -3,6 +3,18 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0f1b2d" />
+<script>
+  /* 若从手机桌面（PWA / 添加到主屏幕）启动，直接进公开体验版，不再重复看落地页 */
+  (function(){
+    if (
+      (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+      (window.navigator && window.navigator.standalone === true)
+    ) {
+      location.replace('try.html');
+    }
+  })();
+</script>
 <title>海外客户怎么核实 · 交易前尽调清单 | FALCORA B2B 客户尽调</title>
 <meta name="description" content="付订金、签合同前怎么确认海外买家真实存在、仍在经营？FALCORA 用展会参展商名录、协会会员名录、政府招标公告交叉验证企业，每条结论带可点开的公开来源与检索日期，三态输出、绝不判「无风险」。" />
 <link rel="canonical" href="https://ryanchen7051.github.io/falcora/" />
@@ -25,6 +37,7 @@
 
 <link rel="icon" href="assets/favicon.ico" sizes="any" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="manifest" href="manifest-public.webmanifest" />
 
 <script type="application/ld+json">
 {

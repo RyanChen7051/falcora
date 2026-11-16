@@ -118,9 +118,9 @@ function ldBlocks(s) {
     chk(/cta-note/.test(s), tag + ' CTA clarifies what is free vs per-delivery');
     chk(ldBlocks(s).every((x) => x !== null), tag + ' all JSON-LD still parse');
   }
-  const root = doc['index.html'].body;
-  chk(!/href="app\.html"/.test(root), '[index.html] no public link into the internal prototype anymore');
-  chk(/进入应用/.test(root), '[index.html] "进入应用" option kept (now -> try.html)');
+  const rootBody = doc['index.html'].body;
+  chk(!/href="app\.html"/.test(rootBody), '[index.html] no public link into the internal prototype anymore');
+  chk(/进入应用/.test(rootBody), '[index.html] "进入应用" option kept (now -> try.html)');
 
   /* ---------- C. site-wide integrity ---------- */
   console.log('\n=== C. site-wide integrity ===');
@@ -141,6 +141,17 @@ function ldBlocks(s) {
   chk(locs.indexOf(BASE + 'free-preview-faq.html') >= 0, 'C10 FAQ page is in sitemap');
   chk(!/noindex/i.test(doc['free-preview-faq.html'].body) && /rel="canonical"/.test(doc['free-preview-faq.html'].body),
       'C11 FAQ page is indexable with a canonical');
+
+  /* ---------- D. public PWA manifest + home-screen redirect ---------- */
+  console.log('\n=== D. public PWA manifest + home-screen redirect ===');
+  const pubManifest = JSON.parse(fs.readFileSync(path.join(R, 'manifest-public.webmanifest'), 'utf8'));
+  chk(pubManifest.start_url === './try.html', 'D1 manifest-public.webmanifest start_url = ./try.html', pubManifest.start_url);
+  chk(/<link rel="manifest" href="manifest-public\.webmanifest"\s*\/?>/.test(t), 'D2 try.html links manifest-public.webmanifest');
+  chk(/<link rel="manifest" href="manifest-public\.webmanifest"\s*\/?>/.test(rootBody), 'D3 index.html links manifest-public.webmanifest');
+  chk(/display-mode: standalone/.test(rootBody) && /navigator\.standalone/.test(rootBody), 'D4 index.html has standalone redirect script');
+  const enRoot = doc['falcora-landing-en.html'].body;
+  chk(/<link rel="manifest" href="manifest-public\.webmanifest"\s*\/?>/.test(enRoot), 'D5 falcora-landing-en.html links manifest-public.webmanifest');
+  chk(/display-mode: standalone/.test(enRoot) && /navigator\.standalone/.test(enRoot), 'D6 falcora-landing-en.html has standalone redirect script');
 
   const pass = P.filter(Boolean).length;
   console.log('\n' + pass + ' / ' + P.length + (pass === P.length ? '  ALL GREEN' : '  *** FAILED ***'));

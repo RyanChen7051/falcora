@@ -45,12 +45,14 @@ function startServer() {
   const appHtml = fs.readFileSync(path.join(DIR, "app.html"), "utf8");
   const sw = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
   const manifest = JSON.parse(fs.readFileSync(path.join(DIR, "manifest.webmanifest"), "utf8"));
+  const pubManifest = JSON.parse(fs.readFileSync(path.join(DIR, "manifest-public.webmanifest"), "utf8"));
   const robots = fs.readFileSync(path.join(DIR, "robots.txt"), "utf8");
   const sitemap = fs.readFileSync(path.join(DIR, "sitemap.xml"), "utf8");
   const nav = fs.readFileSync(path.join(DIR, "app-nav.js"), "utf8");
   const panel = fs.readFileSync(path.join(DIR, "app-panel.js"), "utf8");
   const upd = fs.readFileSync(path.join(DIR, "app-update.js"), "utf8");
   const en = fs.readFileSync(path.join(DIR, "falcora-landing-en.html"), "utf8");
+  const tryHtml = fs.readFileSync(path.join(DIR, "try.html"), "utf8");
   const screens = ["01_战略_企业战略档案.html","02_全球线索获取.html","03_客户尽调与风险核查.html",
     "04_获客执行与内容.html","05_客户深挖.html","06_转化率升级.html","07_账号与成员管理.html",
     "08_成本与报价测算.html","行业覆盖清单.html","名录库_预览.html"];
@@ -78,6 +80,12 @@ function startServer() {
   ok(/<loc>https:\/\/ryanchen7051\.github\.io\/falcora\/<\/loc>/.test(sitemap), "A18 sitemap 主 URL = 根 /");
   ok(/hreflang="zh-Hans" href="https:\/\/ryanchen7051\.github\.io\/falcora\/"/.test(en), "A19 英文页中文 hreflang 指向根 /");
   ok(/<nav class="lang"/.test(en) && /<a href="\.\/" hreflang="zh-Hans" lang="zh-Hans">中文<\/a>/.test(en), "A20 英文页语言切换器含指回根 / 的中文选项");
+  ok(pubManifest.start_url === "./try.html", "A21 公开 manifest start_url = ./try.html", pubManifest.start_url);
+  ok(/<link rel="manifest" href="manifest-public\.webmanifest"\s*\/?>/.test(rootHtml), "A22 根落地页链接公开 manifest");
+  ok(/<link rel="manifest" href="manifest-public\.webmanifest"\s*\/?>/.test(en), "A23 英文落地页链接公开 manifest");
+  ok(/<link rel="manifest" href="manifest-public\.webmanifest"\s*\/?>/.test(tryHtml), "A24 try.html 链接公开 manifest");
+  ok(/<meta name="theme-color" content="#0f1b2d"\s*\/?>/.test(rootHtml) && /<meta name="theme-color" content="#0f1b2d"\s*\/?>/.test(tryHtml), "A25 根 / try.html 有 theme-color");
+  ok(/display-mode: standalone/.test(rootHtml) && /navigator\.standalone/.test(rootHtml), "A26 根落地页含 PWA standalone 检测重定向脚本");
 
   // ---- 浏览器渲染：零 JS 异常 + innerText 语义 ----
   const dbg = 9800 + Math.floor(Math.random() * 120);
