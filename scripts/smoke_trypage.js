@@ -145,7 +145,7 @@ function ldBlocks(s) {
   /* ---------- D. public PWA manifest + home-screen redirect ---------- */
   console.log('\n=== D. public PWA manifest + home-screen redirect ===');
   const pubManifest = JSON.parse(fs.readFileSync(path.join(R, 'manifest-public.webmanifest'), 'utf8'));
-  chk(pubManifest.start_url === './try.html', 'D1 manifest-public.webmanifest start_url = ./try.html', pubManifest.start_url);
+  chk(pubManifest.start_url === './app.html', 'D1 manifest-public.webmanifest start_url = ./app.html', pubManifest.start_url);
   chk(/<link rel="manifest" href="manifest-public\.webmanifest"\s*\/?>/.test(t), 'D2 try.html links manifest-public.webmanifest');
   chk(/<link rel="manifest" href="manifest-public\.webmanifest"\s*\/?>/.test(rootBody), 'D3 index.html links manifest-public.webmanifest');
   chk(/display-mode: standalone/.test(rootBody) && /navigator\.standalone/.test(rootBody), 'D4 index.html has standalone redirect script');

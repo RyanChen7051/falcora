@@ -3,7 +3,7 @@
   "short_name": "FALCORA",
   "description": "全球 B2B 客户情报与交易前尽调 —— 先查清楚，再去谈",
   "lang": "zh-CN",
-  "start_url": "./try.html",
+  "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
