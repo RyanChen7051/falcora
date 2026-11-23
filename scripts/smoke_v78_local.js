@@ -80,7 +80,7 @@ function startServer() {
   ok(/<loc>https:\/\/ryanchen7051\.github\.io\/falcora\/<\/loc>/.test(sitemap), "A18 sitemap 主 URL = 根 /");
   ok(/hreflang="zh-Hans" href="https:\/\/ryanchen7051\.github\.io\/falcora\/"/.test(en), "A19 英文页中文 hreflang 指向根 /");
   ok(/<nav class="lang"/.test(en) && /<a href="\.\/" hreflang="zh-Hans" lang="zh-Hans">中文<\/a>/.test(en), "A20 英文页语言切换器含指回根 / 的中文选项");
-  ok(pubManifest.start_url === "./app.html", "A21 公开 manifest start_url = ./app.html", pubManifest.start_url);
+  ok(pubManifest.start_url === "./try.html", "A21 公开 manifest start_url = ./try.html（公开入口不进内部样机）", pubManifest.start_url);
   ok(/<link rel="manifest" href="manifest-public\.webmanifest"\s*\/?>/.test(rootHtml), "A22 根落地页链接公开 manifest");
   ok(/<link rel="manifest" href="manifest-public\.webmanifest"\s*\/?>/.test(en), "A23 英文落地页链接公开 manifest");
   ok(/<link rel="manifest" href="manifest-public\.webmanifest"\s*\/?>/.test(tryHtml), "A24 try.html 链接公开 manifest");
